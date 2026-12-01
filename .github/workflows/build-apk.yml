@@ -14,18 +14,27 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v4
 
+      - name: Show project files
+        run: |
+          pwd
+          ls -la
+          echo "ROOT BUILD FILE:"
+          cat build.gradle
+          echo "SETTINGS FILE:"
+          cat settings.gradle
+
       - name: Install Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Build APK
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Assemble APK
+      - name: Build APK
         run: gradle --no-daemon assembleDebug --stacktrace
 
       - name: Upload APK
